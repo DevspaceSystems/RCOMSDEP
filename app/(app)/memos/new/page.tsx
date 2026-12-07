@@ -52,7 +52,7 @@ export default async function NewMemoPage({
       />
       <Flash error={params.error} />
 
-      <div className="card card-pad" style={{ maxWidth: 860 }}>
+      <div className="card card-pad form-card">
         <form action={createMemoAction} className="form-grid">
           <div className="field">
             <label htmlFor="type">Memo type</label>

@@ -55,15 +55,17 @@ export default async function DocumentsPage() {
         </div>
       )}
       {canUpload ? (
-        <section className="card card-pad" style={{ marginTop: 18 }}>
+        <section className="card card-pad form-card" style={{ marginTop: 18 }}>
           <h2 className="card-title">Add document</h2>
           <p className="muted small">Registers metadata. File storage is not wired yet.</p>
-          <form action={createDocumentAction} className="stack" style={{ gap: 10, marginTop: 12, maxWidth: 480 }}>
+          <form action={createDocumentAction} className="form-grid" style={{ marginTop: 16 }}>
             <div className="field"><label htmlFor="doc-title">Title</label><input id="doc-title" name="title" required /></div>
-            <div className="field"><label htmlFor="doc-desc">Description</label><textarea id="doc-desc" name="description" rows={3} /></div>
-            <div className="field"><label htmlFor="doc-cat">Category</label><input id="doc-cat" name="category" /></div>
-            <label className="auth-toggle"><input type="checkbox" name="confidential" /> Confidential</label>
-            <button className="btn btn-primary btn-sm" type="submit">Add</button>
+            <div className="field"><label htmlFor="doc-cat">Category</label><input id="doc-cat" name="category" placeholder="Policy, report, template…" /></div>
+            <div className="field full"><label htmlFor="doc-desc">Description</label><textarea id="doc-desc" name="description" rows={3} /></div>
+            <label className="auth-toggle full"><input type="checkbox" name="confidential" /> Confidential — restrict visibility</label>
+            <div className="form-actions full">
+              <button className="btn btn-primary" type="submit">Add document</button>
+            </div>
           </form>
         </section>
       ) : null}

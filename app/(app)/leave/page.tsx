@@ -43,20 +43,20 @@ export default async function LeavePage() {
         </div>
       )}
       {canApply ? (
-        <section className="card card-pad" style={{ marginTop: 18 }}>
+        <section className="card card-pad form-card" style={{ marginTop: 18 }}>
           <h2 className="card-title">Apply for leave</h2>
-          <form action={createLeaveAction} className="stack" style={{ gap: 10, marginTop: 12, maxWidth: 480 }}>
+          <form action={createLeaveAction} className="form-grid cols-3" style={{ marginTop: 16 }}>
             <div className="field"><label htmlFor="lv-type">Type</label>
               <select id="lv-type" name="leave_type" defaultValue="annual">
                 <option value="annual">Annual</option><option value="sick">Sick</option><option value="maternity">Maternity</option><option value="unpaid">Unpaid</option><option value="other">Other</option>
               </select>
             </div>
-            <div className="row" style={{ gap: 10 }}>
-              <div className="field" style={{ flex: 1 }}><label htmlFor="lv-start">Start</label><input id="lv-start" name="start_date" type="date" required /></div>
-              <div className="field" style={{ flex: 1 }}><label htmlFor="lv-end">End</label><input id="lv-end" name="end_date" type="date" required /></div>
+            <div className="field"><label htmlFor="lv-start">Start</label><input id="lv-start" name="start_date" type="date" required /></div>
+            <div className="field"><label htmlFor="lv-end">End</label><input id="lv-end" name="end_date" type="date" required /></div>
+            <div className="field full"><label htmlFor="lv-reason">Reason</label><textarea id="lv-reason" name="reason" rows={3} placeholder="Add context for your approver…" /></div>
+            <div className="form-actions full">
+              <button className="btn btn-primary" type="submit">Submit request</button>
             </div>
-            <div className="field"><label htmlFor="lv-reason">Reason</label><textarea id="lv-reason" name="reason" rows={3} /></div>
-            <button className="btn btn-primary btn-sm" type="submit">Submit</button>
           </form>
         </section>
       ) : null}

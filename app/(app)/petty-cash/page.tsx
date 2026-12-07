@@ -45,12 +45,14 @@ export default async function PettyCashPage() {
         </div>
       )}
       {canCreate ? (
-        <section className="card card-pad" style={{ marginTop: 18 }}>
+        <section className="card card-pad form-card" style={{ marginTop: 18 }}>
           <h2 className="card-title">New petty-cash request</h2>
-          <form action={createPettyCashAction} className="stack" style={{ gap: 10, marginTop: 12, maxWidth: 480 }}>
-            <div className="field"><label htmlFor="pc-purpose">Purpose</label><input id="pc-purpose" name="purpose" required /></div>
-            <div className="field"><label htmlFor="pc-amount">Amount</label><input id="pc-amount" name="amount" type="number" step="0.01" min="0" required /></div>
-            <button className="btn btn-primary btn-sm" type="submit"><Icon name="plus" size={14} /> Create</button>
+          <form action={createPettyCashAction} className="form-grid" style={{ marginTop: 16 }}>
+            <div className="field"><label htmlFor="pc-purpose">Purpose</label><input id="pc-purpose" name="purpose" placeholder="What is the cash for?" required /></div>
+            <div className="field"><label htmlFor="pc-amount">Amount</label><input id="pc-amount" name="amount" type="number" step="0.01" min="0" placeholder="0.00" required /></div>
+            <div className="form-actions full">
+              <button className="btn btn-primary" type="submit"><Icon name="plus" size={15} /> Create request</button>
+            </div>
           </form>
         </section>
       ) : null}

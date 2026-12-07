@@ -35,19 +35,32 @@ export default async function AppraisalsPage() {
                 <div className="card-title" style={{ marginTop: 4 }}>{nameOf(a.user_id)}</div>
                 <p className="muted small">Manager: {nameOf(a.manager_id)}{a.rating ? ` · rating ${a.rating}` : ""}</p>
                 {isOwner && status === "draft" && canSelf ? (
-                  <form action={submitAppraisalAction} className="stack" style={{ gap: 8, marginTop: 10, maxWidth: 520 }}>
+                  <form action={submitAppraisalAction} className="form-grid" style={{ marginTop: 12 }}>
                     <input type="hidden" name="id" value={a.id} />
-                    <textarea name="self_assessment" rows={3} placeholder="Self assessment…" defaultValue={a.self_assessment ?? ""} />
-                    <button className="btn btn-sm" type="submit">Submit self assessment</button>
+                    <div className="field full">
+                      <label htmlFor={`self-${a.id}`}>Self assessment</label>
+                      <textarea id={`self-${a.id}`} name="self_assessment" rows={3} placeholder="Summarise your performance this cycle…" defaultValue={a.self_assessment ?? ""} />
+                    </div>
+                    <div className="form-actions full">
+                      <button className="btn btn-primary btn-sm" type="submit">Submit self assessment</button>
+                    </div>
                   </form>
                 ) : null}
                 {isManager && status === "self_submitted" ? (
-                  <form action={submitAppraisalAction} className="stack" style={{ gap: 8, marginTop: 10, maxWidth: 520 }}>
+                  <form action={submitAppraisalAction} className="form-grid" style={{ marginTop: 12 }}>
                     <input type="hidden" name="id" value={a.id} />
-                    {a.self_assessment ? <p className="small muted" style={{ whiteSpace: "pre-wrap" }}>Self: {a.self_assessment}</p> : null}
-                    <textarea name="manager_assessment" rows={3} placeholder="Manager assessment…" defaultValue={a.manager_assessment ?? ""} />
-                    <select name="rating" defaultValue=""><option value="">No rating</option>{[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}</option>)}</select>
-                    <button className="btn btn-sm" type="submit">Submit manager assessment</button>
+                    {a.self_assessment ? <p className="small muted full" style={{ whiteSpace: "pre-wrap" }}>Self: {a.self_assessment}</p> : null}
+                    <div className="field full">
+                      <label htmlFor={`mgr-${a.id}`}>Manager assessment</label>
+                      <textarea id={`mgr-${a.id}`} name="manager_assessment" rows={3} placeholder="Manager assessment…" defaultValue={a.manager_assessment ?? ""} />
+                    </div>
+                    <div className="field">
+                      <label htmlFor={`rating-${a.id}`}>Rating</label>
+                      <select id={`rating-${a.id}`} name="rating" defaultValue=""><option value="">No rating</option>{[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}</option>)}</select>
+                    </div>
+                    <div className="form-actions full">
+                      <button className="btn btn-primary btn-sm" type="submit">Submit manager assessment</button>
+                    </div>
                   </form>
                 ) : null}
                 {isManager && status === "manager_submitted" ? (
@@ -59,15 +72,15 @@ export default async function AppraisalsPage() {
         </div>
       )}
       {canOpen ? (
-        <section className="card card-pad" style={{ marginTop: 18 }}>
+        <section className="card card-pad form-card" style={{ marginTop: 18 }}>
           <h2 className="card-title">Open a cycle</h2>
-          <form action={openCycleAction} className="stack" style={{ gap: 10, marginTop: 12, maxWidth: 480 }}>
-            <div className="field"><label htmlFor="ap-name">Name</label><input id="ap-name" name="name" required /></div>
-            <div className="row" style={{ gap: 10 }}>
-              <div className="field" style={{ flex: 1 }}><label htmlFor="ap-start">Start</label><input id="ap-start" name="period_start" type="date" required /></div>
-              <div className="field" style={{ flex: 1 }}><label htmlFor="ap-end">End</label><input id="ap-end" name="period_end" type="date" required /></div>
+          <form action={openCycleAction} className="form-grid" style={{ marginTop: 16 }}>
+            <div className="field full"><label htmlFor="ap-name">Name</label><input id="ap-name" name="name" placeholder="e.g. FY2027 mid-year review" required /></div>
+            <div className="field"><label htmlFor="ap-start">Start</label><input id="ap-start" name="period_start" type="date" required /></div>
+            <div className="field"><label htmlFor="ap-end">End</label><input id="ap-end" name="period_end" type="date" required /></div>
+            <div className="form-actions full">
+              <button className="btn btn-primary" type="submit">Open cycle</button>
             </div>
-            <button className="btn btn-primary btn-sm" type="submit">Open cycle</button>
           </form>
         </section>
       ) : null}

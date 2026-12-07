@@ -47,22 +47,20 @@ export default async function CorrespondencePage() {
         </div>
       )}
       {canCreate ? (
-        <section className="card card-pad" style={{ marginTop: 18 }}>
+        <section className="card card-pad form-card" style={{ marginTop: 18 }}>
           <h2 className="card-title">Register correspondence</h2>
-          <form action={createCorrespondenceAction} className="stack" style={{ gap: 10, marginTop: 12, maxWidth: 520 }}>
-            <div className="field"><label htmlFor="cor-subject">Subject</label><input id="cor-subject" name="subject" required /></div>
-            <div className="row" style={{ gap: 10 }}>
-              <div className="field" style={{ flex: 1 }}><label htmlFor="cor-dir">Direction</label>
-                <select id="cor-dir" name="direction" defaultValue="incoming"><option value="incoming">Incoming</option><option value="outgoing">Outgoing</option></select></div>
-              <div className="field" style={{ flex: 1 }}><label htmlFor="cor-class">Classification</label>
-                <select id="cor-class" name="classification" defaultValue="Internal"><option>Public</option><option>Internal</option><option>Confidential</option></select></div>
+          <form action={createCorrespondenceAction} className="form-grid" style={{ marginTop: 16 }}>
+            <div className="field full"><label htmlFor="cor-subject">Subject</label><input id="cor-subject" name="subject" required /></div>
+            <div className="field"><label htmlFor="cor-dir">Direction</label>
+              <select id="cor-dir" name="direction" defaultValue="incoming"><option value="incoming">Incoming</option><option value="outgoing">Outgoing</option></select></div>
+            <div className="field"><label htmlFor="cor-class">Classification</label>
+              <select id="cor-class" name="classification" defaultValue="Internal"><option>Public</option><option>Internal</option><option>Confidential</option></select></div>
+            <div className="field"><label htmlFor="cor-sender">From</label><input id="cor-sender" name="sender" /></div>
+            <div className="field"><label htmlFor="cor-recipient">To</label><input id="cor-recipient" name="recipient" /></div>
+            <div className="field full"><label htmlFor="cor-body">Notes</label><textarea id="cor-body" name="body" rows={3} /></div>
+            <div className="form-actions full">
+              <button className="btn btn-primary" type="submit">{canManage ? "Register item" : "Create item"}</button>
             </div>
-            <div className="row" style={{ gap: 10 }}>
-              <div className="field" style={{ flex: 1 }}><label htmlFor="cor-sender">From</label><input id="cor-sender" name="sender" /></div>
-              <div className="field" style={{ flex: 1 }}><label htmlFor="cor-recipient">To</label><input id="cor-recipient" name="recipient" /></div>
-            </div>
-            <div className="field"><label htmlFor="cor-body">Notes</label><textarea id="cor-body" name="body" rows={3} /></div>
-            <button className="btn btn-primary btn-sm" type="submit">{canManage ? "Register" : "Create"}</button>
           </form>
         </section>
       ) : null}

@@ -546,6 +546,28 @@ h1, h2, h3, h4, p { margin: 0; }
 .form-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 4px; }
 .input-sm { padding: 7px 9px !important; font-size: 11px !important; border-radius: 7px !important; }
 
+/* Form panels: cap the card width so fields stay readable in the wide app shell. */
+.form-card { max-width: 880px; }
+.form-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Compact controls used inside inline row forms (status, assign, comment, filters). */
+.row > select,
+.row > input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]) {
+  min-height: 31px;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-size: 11.5px;
+  color: var(--ink);
+  background: #fff;
+  outline: none;
+}
+.row > select:focus,
+.row > input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):focus {
+  border-color: #a9c6f2;
+  box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.1);
+}
+
 /* ---------- Filters / tabs ---------- */
 .filters { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 .chip {
@@ -866,6 +888,7 @@ details.card[open] > summary::after { transform: rotate(-135deg) translateY(-2px
   .news-body { flex-direction: column; }
   .news-media { width: 100%; height: 130px; }
   .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .form-grid.cols-3 { grid-template-columns: minmax(0, 1fr); }
   .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
   .stat-cards, .stat-cards.cols-2, .stat-cards.cols-3, .stat-cards.cols-4, .stat-cards.cols-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tips-grid { grid-template-columns: minmax(0, 1fr); }

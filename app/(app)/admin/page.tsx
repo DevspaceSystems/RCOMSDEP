@@ -212,7 +212,7 @@ export default async function AdminPage({
       </div>
 
       {canManageUsers ? (
-        <details className="card card-pad" style={{ marginBottom: 18 }}>
+        <details className="card card-pad form-card" style={{ marginBottom: 18 }}>
           <summary style={{ cursor: "pointer", fontSize: 12.5, fontWeight: 750, display: "flex", alignItems: "center", gap: 8 }}>
             <Icon name="plus" size={16} /> Add a user
           </summary>
@@ -293,7 +293,7 @@ export default async function AdminPage({
       />
 
       {canManageDepartments ? (
-        <details className="card card-pad" style={{ margin: "18px 0" }}>
+        <details className="card card-pad form-card" style={{ margin: "18px 0" }}>
           <summary style={{ cursor: "pointer", fontSize: 12.5, fontWeight: 750, display: "flex", alignItems: "center", gap: 8 }}>
             <Icon name="building" size={16} /> Add a department
           </summary>

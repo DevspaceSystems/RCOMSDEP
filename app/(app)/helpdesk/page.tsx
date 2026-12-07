@@ -125,39 +125,39 @@ export default async function HelpdeskPage() {
       )}
 
       {canCreate ? (
-        <section className="card card-pad" id="raise" style={{ marginTop: 18 }}>
+        <section className="card card-pad form-card" id="raise" style={{ marginTop: 18 }}>
           <h2 className="card-title">Raise a ticket</h2>
-          <form action={createTicketAction} className="stack" style={{ gap: 10, marginTop: 12, maxWidth: 560 }}>
-            <div className="field">
+          <form action={createTicketAction} className="form-grid" style={{ marginTop: 16 }}>
+            <div className="field full">
               <label htmlFor="hd-subject">Subject</label>
               <input id="hd-subject" name="subject" required />
             </div>
-            <div className="field">
+            <div className="field full">
               <label htmlFor="hd-body">Description</label>
-              <textarea id="hd-body" name="body" rows={4} />
+              <textarea id="hd-body" name="body" rows={4} placeholder="Describe the issue or request…" />
             </div>
-            <div className="row" style={{ gap: 10, flexWrap: "wrap" }}>
-              <div className="field" style={{ flex: 1, minWidth: 160 }}>
-                <label htmlFor="hd-category">Category</label>
-                <select id="hd-category" name="category" defaultValue="General">
-                  {(categories ?? []).length ? (
-                    (categories ?? []).map((c) => <option key={c.name} value={c.name}>{c.name}</option>)
-                  ) : (
-                    <option value="General">General</option>
-                  )}
-                </select>
-              </div>
-              <div className="field" style={{ flex: 1, minWidth: 160 }}>
-                <label htmlFor="hd-priority">Priority</label>
-                <select id="hd-priority" name="priority" defaultValue="normal">
-                  <option value="low">Low</option>
-                  <option value="normal">Normal</option>
-                  <option value="high">High</option>
-                  <option value="urgent">Urgent</option>
-                </select>
-              </div>
+            <div className="field">
+              <label htmlFor="hd-category">Category</label>
+              <select id="hd-category" name="category" defaultValue="General">
+                {(categories ?? []).length ? (
+                  (categories ?? []).map((c) => <option key={c.name} value={c.name}>{c.name}</option>)
+                ) : (
+                  <option value="General">General</option>
+                )}
+              </select>
             </div>
-            <button className="btn btn-primary btn-sm" type="submit">Create ticket</button>
+            <div className="field">
+              <label htmlFor="hd-priority">Priority</label>
+              <select id="hd-priority" name="priority" defaultValue="normal">
+                <option value="low">Low</option>
+                <option value="normal">Normal</option>
+                <option value="high">High</option>
+                <option value="urgent">Urgent</option>
+              </select>
+            </div>
+            <div className="form-actions full">
+              <button className="btn btn-primary" type="submit">Create ticket</button>
+            </div>
           </form>
         </section>
       ) : null}

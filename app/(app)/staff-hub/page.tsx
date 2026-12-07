@@ -57,12 +57,14 @@ export default async function StaffHubPage() {
         </div>
       )}
       {canPost ? (
-        <section className="card card-pad" style={{ marginTop: 18 }}>
+        <section className="card card-pad form-card" style={{ marginTop: 18 }}>
           <h2 className="card-title">New post</h2>
-          <form action={createPostAction} className="stack" style={{ gap: 10, marginTop: 12, maxWidth: 480 }}>
-            <div className="field"><label htmlFor="sp-title">Title</label><input id="sp-title" name="title" required /></div>
-            <div className="field"><label htmlFor="sp-body">Body</label><textarea id="sp-body" name="body" rows={4} /></div>
-            <button className="btn btn-primary btn-sm" type="submit">Create draft</button>
+          <form action={createPostAction} className="form-grid" style={{ marginTop: 16 }}>
+            <div className="field full"><label htmlFor="sp-title">Title</label><input id="sp-title" name="title" required /></div>
+            <div className="field full"><label htmlFor="sp-body">Body</label><textarea id="sp-body" name="body" rows={4} placeholder="Share an update with staff…" /></div>
+            <div className="form-actions full">
+              <button className="btn btn-primary" type="submit">Create draft</button>
+            </div>
           </form>
         </section>
       ) : null}

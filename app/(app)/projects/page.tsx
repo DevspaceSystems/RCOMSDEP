@@ -61,7 +61,7 @@ export default async function ProjectsPage({
       <Flash error={params.error} ok={params.ok} />
 
       {canCreate ? (
-        <details className="card card-pad" style={{ marginBottom: 18 }}>
+        <details className="card card-pad form-card" style={{ marginBottom: 18 }}>
           <summary style={{ cursor: "pointer", fontSize: 12.5, fontWeight: 750, display: "flex", alignItems: "center", gap: 8 }}>
             <Icon name="kanban" size={16} /> New project
           </summary>

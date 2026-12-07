@@ -54,12 +54,14 @@ export default async function ManagementPage() {
       )}
 
       {canReport ? (
-        <section className="card card-pad" style={{ marginTop: 18 }}>
+        <section className="card card-pad form-card" style={{ marginTop: 18 }}>
           <h2 className="card-title">New report</h2>
-          <form action={createManagementReportAction} className="stack" style={{ gap: 10, marginTop: 12, maxWidth: 480 }}>
+          <form action={createManagementReportAction} className="form-grid" style={{ marginTop: 16 }}>
             <div className="field"><label htmlFor="mr-title">Title</label><input id="mr-title" name="title" required /></div>
             <div className="field"><label htmlFor="mr-type">Type</label><input id="mr-type" name="report_type" defaultValue="custom" /></div>
-            <button className="btn btn-primary btn-sm" type="submit">Create</button>
+            <div className="form-actions full">
+              <button className="btn btn-primary" type="submit">Create report</button>
+            </div>
           </form>
         </section>
       ) : null}
