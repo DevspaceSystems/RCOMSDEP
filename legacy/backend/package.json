@@ -1,0 +1,17 @@
+{
+  "name": "rcomsdep-backend",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "migrate": "node db/migrate.mjs",
+    "seed": "node db/seed.mjs",
+    "test": "node --test tests"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^2.5.0",
+    "mysql2": "^3.11.4"
+  }
+}

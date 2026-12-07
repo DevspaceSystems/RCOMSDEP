@@ -1,0 +1,7 @@
+# RCOMSDEP PHP frontend — clean URLs via mod_rewrite.
+RewriteEngine On
+AcceptPathInfo On
+RewriteBase /rcomsdep/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*)$ index.php/$1 [L,END]
+DirectorySlash Off
